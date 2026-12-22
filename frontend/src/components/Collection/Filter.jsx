@@ -54,10 +54,7 @@ const Filter = () => {
             value={value}
             onChange={(e) => setValue(e.target.value)}
             style={{
-              background: `linear-gradient(to right, 
-              #ff6161 ${percent}%,   /* filled part */
-              #e5e5e5 ${percent}%    /* empty part */
-            )`,
+              background: `linear-gradient(to right, #a96767 ${percent}%, #eadfdb ${percent}%)`,
             }}
           />
           <span>${value}</span>
@@ -73,9 +70,9 @@ const Filter = () => {
           </div>
           {isOpen && (
             <div className="dropdown-list">
-              {options.map((option) =>
-                option === selected ? null : (
-                  <ul>
+              <ul>
+                {options.map((option) =>
+                  option === selected ? null : (
                     <li
                       key={option}
                       onClick={() => {
@@ -85,9 +82,9 @@ const Filter = () => {
                     >
                       {option}
                     </li>
-                  </ul>
-                ),
-              )}
+                  ),
+                )}
+              </ul>
             </div>
           )}
         </div>

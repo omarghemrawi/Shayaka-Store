@@ -1,4 +1,4 @@
-import Navbar from "../components/Navbar.jsx";
+// import Navbar from "../components/Navbar.jsx";
 import HeroSection from "../components/Home/HeroSection.jsx";
 import Category from "../components/Home/Category.jsx";
 import ProductDisplay from "../components/Home/ProductDisplay.jsx";

@@ -1,0 +1,4 @@
+.admin-root .bottom-grid{grid-template-columns:1.65fr 1fr}
+.admin-root .muted-note{font-size:10px;color:#99938b;padding:12px 0}
+@media(max-width:900px){.admin-root .bottom-grid{grid-template-columns:1fr}
+}

@@ -260,24 +260,6 @@ const ShowCollectionProduct = ({ isDiscount }) => {
     },
   ];
   const productsDiscount = [
-    // {
-    //   id: 1,
-    //   name: "Product 1",
-    //   price: 10.99,
-    //   image: outerwear1,
-    // },
-    // {
-    //   id: 2,
-    //   name: "Product 2",
-    //   price: 19.99,
-    //   image: outerwear2,
-    // },
-    // {
-    //   id: 3,
-    //   name: "Product 3",
-    //   price: 5.99,
-    //   image: pants2,
-    // },
     {
       id: 4,
       name: "Product 4",
@@ -572,8 +554,8 @@ const ShowCollectionProduct = ({ isDiscount }) => {
   return (
     <div className="container-products">
       <div className="listOfProducts">
-        {products.slice(0, visibleProducts).map((product) => (
-          <div key={product.id} className="product-card">
+        {products.slice(0, visibleProducts).map((product, index) => (
+          <div key={`${product.id}-${index}`} className="product-card">
             <img src={product.image} alt={product.name} />
             <h3>{product.name}</h3>
             {isDiscount ? (

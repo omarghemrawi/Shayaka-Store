@@ -1,169 +1,252 @@
-.checkout-page{
-    /* display: grid;
-    grid-template-columns: 3fr 1fr;
-    align-items: start; */
+/* ==============================
+   Checkout Layout
+================================= */
+
+.checkout-page {
+  width: 100%;
 }
-.checkout{
-/* max-width: 70%; */
-    display: grid;
-    grid-template-columns: 3fr 1fr;
-    align-items: start;
+
+.checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  align-items: start;
+  gap: 18px;
 }
-.checkout h2{
-    margin: 20px 0 0 20px;
+
+.checkout-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(14px, 2vw, 28px);
 }
-.checkout-container{
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 40px;
+
+/* ==============================
+   Checkout Sections
+================================= */
+
+.checkout-container > div {
+  padding: 20px;
+  background-color: #fff;
+  border: 1px solid #eadfdb;
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
 }
-.checkout-container > div{
-    background-color: white;
-    padding: 20px;
-    border-radius: 8px;
+
+/* ==============================
+   Section Headers
+================================= */
+
+.checkout-container .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  margin-bottom: 20px;
+  background-color: #f7eeeb;
+  border-radius: 9px;
 }
-.checkout-container .header{
-    background-color: #f9eded;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px;
-    margin-bottom: 20px;
-    border-radius: 4px;
+
+.checkout-container .header h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1rem;
 }
-.checkout-container .header button{
-    border: none;
-    padding: 10px 20px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 800;
+
+.checkout-container .header button {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 999px;
+  background-color: #a96767;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 800;
+  transition: background-color 0.2s ease;
 }
-/* Delivery Options */
-.checkout .shippingMethod .delivery-option{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 0;
+
+.checkout-container .header button:hover {
+  background-color: #874f50;
 }
-.checkout .shippingMethod .delivery-option .bullet{
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background-color: #007bff;
-    border: 2px solid #007bff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+
+/* ==============================
+   Shipping Method
+================================= */
+
+.checkout .shippingMethod .delivery-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
 }
+
+.checkout .shippingMethod .delivery-option .bullet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #a96767;
+  border-radius: 50%;
+  background-color: #a96767;
+}
+
 .checkout .shippingMethod .delivery-option .bullet::after {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: white;
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #fff;
 }
-.checkout .shippingMethod .delivery-option p{
-    margin: 0;
-    font-size: 16px;
-    color: #333;
-}   
-/* Payment Options */
-.checkout .methods{
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+
+.checkout .shippingMethod .delivery-option p {
+  margin: 0;
+  color: #333;
+  font-size: 16px;
 }
-.checkout .methods .payment-option{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 0;
-    box-shadow:  2px 2px 5px rgba(0, 0, 0, 0.1);
-    padding-left: 2px;
-    border-radius: 4px;
+
+/* ==============================
+   Payment Method
+================================= */
+
+.checkout .methods {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
+
+.checkout .methods .payment-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #eadfdb;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
 .checkout .methods .payment-option:has(input[type="radio"]:checked) {
-    background-color: #e8f5e9;
-    border: 1px solid #007bff;
-    color: #007bff;
-    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
-}
-/* Basket Items */
-.checkout .myBasket{
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-.checkout .myBasket .basketItems{
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 5px;
-}
-.checkout .myBasket .basketItem{
-    background-color: white;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    min-height: 80px;
-    border: 1px solid #dbdbdb;
-    border-radius: 4px;
-    padding: 2px 6px;
-
-}
-.checkout .myBasket .basketItem .details{
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-.checkout .myBasket .basketItem > div{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-}
-.checkout .myBasket .basketItem img{
-    width: 60px;
-}
-.checkout .myBasket .basketItem .item-name{
-    font-size: 22px;
-    color: #333;
-}
-.checkout .myBasket .basketItem .item-price{
-    font-size: 16px;
-    margin-right: auto;
-}
-.checkout .myBasket .basketItem button{
-    margin-left: auto;
-    border: none;
-    color: #ff4d4f;
-    cursor: pointer;
-    font-size: 16px;
-    padding: 6px 8px;
-    border-radius: 4px;
-}
-.checkout .myBasket .basketItem button span{
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    color: rgb(255, 0, 0);
-    font-size: 13px;
-    margin-right: 5px;
+  background-color: #f8efed;
+  border-color: #c99c96;
+  color: #874f50;
 }
 
-@media (max-width: 768px) {
-    .checkout{
-    width: 100%;
+/* ==============================
+   Basket Items
+================================= */
+
+.checkout .myBasket {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.checkout .myBasket .basketItems {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 5px;
+}
+
+.checkout .myBasket .basketItem {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 80px;
+  padding: 8px;
+  border: 1px solid #eee4e0;
+  border-radius: 10px;
+  background-color: #fff;
+}
+
+.checkout .myBasket .basketItem img {
+  width: 64px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.checkout .myBasket .basketItem > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 10px;
+}
+
+/* Basket Product Details */
+
+.checkout .myBasket .basketItem .details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.checkout .myBasket .basketItem .item-name {
+  margin: 0;
+  color: #333;
+  font-size: 1rem;
+}
+
+.checkout .myBasket .basketItem .item-price {
+  margin: 0;
+  margin-right: auto;
+  font-size: 16px;
+}
+
+/* Basket Remove Button */
+
+.checkout .myBasket .basketItem button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 4px;
+  background-color: #fbf4f2;
+  color: #ff4d4f;
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.checkout .myBasket .basketItem button span {
+  display: inline-flex;
+  align-items: center;
+  color: #ff0000;
+  font-size: 13px;
+}
+
+/* ==============================
+   Responsive Design
+================================= */
+
+@media (max-width: 900px) {
+  .checkout {
     grid-template-columns: 1fr;
-    }
-    .checkout-page{
-        grid-template-columns: 1fr;
-    padding: 20px;
-    }
-    .checkout-container{
-        width: 100%;
-    }
+  }
+}
+
+@media (max-width: 600px) {
+  .checkout-container {
+    padding: 12px;
+  }
+
+  .checkout-container .header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .checkout .myBasket .basketItem {
+    gap: 10px;
+  }
+
+  .checkout .myBasket .basketItem .item-name {
+    font-size: 0.9rem;
+  }
 }

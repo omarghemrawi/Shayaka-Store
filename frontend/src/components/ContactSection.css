@@ -1,57 +1,117 @@
-.contact-section{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px;
-    background-color: rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    margin-top: 20px;
-}
-.contact-section  div{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin: 10px;
-}
-.contact-header h2{
-    margin-bottom: 5px;
-}
-.contact-header p{
-    font-size: 16px;
-    color: #333;
-}
-.contact-section .contact-phone{
-    flex-direction: row;
-    gap: 10px;
-}
-.contact-section span{
-    font-size: 22px;
-    font-weight: bold;
-}
-.contact-section .contact-hour{
-    font-size: 14px;
-    color: #555;
-}
-.contact-section .contact-details{
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-@media (max-width: 768px) {
 .contact-section {
-  display: grid;
-  grid-template-columns: 1fr 1fr ;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  margin-top: 24px;
+  padding: 28px;
+
+  background: #f4e8e5;
+  border: 1px solid #eadfdb;
+  border-radius: 18px;
 }
+
+/* Header */
 .contact-header {
-  grid-column: 1 / -1; 
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
+
+.contact-header h2 {
+  margin: 0;
+  color: #493735;
+  font-size: 20px;
+}
+
+.contact-header p {
+  margin: 0;
+  color: #78716c;
+  font-size: 14px;
+}
+
+/* Contact items */
 .contact-item {
   display: flex;
-  align-items: flex-start;
-}
-.contact-section .contact-phone {
-  flex-direction: column;
   align-items: center;
-} 
+  gap: 12px;
+  min-width: 0;
+}
+
+.contact-item span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  color: #a96767;
+  font-size: 24px;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+
+  color: #493735;
+  font-size: 14px;
+}
+
+.contact-details p {
+  margin: 0;
+}
+
+.contact-hour {
+  color: #78716c;
+  font-size: 12px;
+}
+
+/* Email */
+.contact-email a {
+  color: #a96767;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact-email a:hover {
+  color: #874f50;
+  text-decoration: underline;
+}
+
+/* WhatsApp */
+.contact-whatsapp p {
+  margin: 0;
+  color: #493735;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .contact-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .contact-header {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-section {
+    grid-template-columns: 1fr;
+    padding: 22px;
+    gap: 20px;
+  }
+
+  .contact-header {
+    grid-column: auto;
+  }
+
+  .contact-item {
+    align-items: center;
+  }
 }

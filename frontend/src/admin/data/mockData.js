@@ -1,0 +1,136 @@
+export const initialProducts = [
+  {
+    id: "SH-1001",
+    name: "Luna Shoulder Bag",
+    category: "Bags",
+    price: 48,
+    stock: 24,
+    status: "Active",
+    image:
+      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=120&h=120&fit=crop",
+  },
+  {
+    id: "SH-1002",
+    name: "Satin Evening Heels",
+    category: "Shoes",
+    price: 62,
+    stock: 8,
+    status: "Low stock",
+    image:
+      "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=120&h=120&fit=crop",
+  },
+  {
+    id: "SH-1003",
+    name: "Classic Trench Coat",
+    category: "Outerwear",
+    price: 95,
+    stock: 0,
+    status: "Out of stock",
+    image:
+      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=120&h=120&fit=crop",
+  },
+  {
+    id: "SH-1004",
+    name: "Everyday Wide-Leg Pants",
+    category: "Pants",
+    price: 39,
+    stock: 31,
+    status: "Active",
+    image:
+      "https://images.unsplash.com/photo-1506629905607-d9f9f1f3f6f1?w=120&h=120&fit=crop",
+  },
+  {
+    id: "SH-1005",
+    name: "Mini Crossbody Bag",
+    category: "Bags",
+    price: 35,
+    stock: 5,
+    status: "Low stock",
+    image:
+      "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=120&h=120&fit=crop",
+  },
+];
+export const initialOrders = [
+  {
+    id: "#SH-2048",
+    customer: "Maya Khoury",
+    date: "Nov 25, 2026",
+    items: 2,
+    total: 110,
+    status: "Processing",
+    payment: "Paid",
+  },
+  {
+    id: "#SH-2047",
+    customer: "Lara Haddad",
+    date: "Nov 25, 2026",
+    items: 1,
+    total: 48,
+    status: "Pending",
+    payment: "Cash on delivery",
+  },
+  {
+    id: "#SH-2046",
+    customer: "Nour Saleh",
+    date: "Nov 24, 2026",
+    items: 3,
+    total: 176,
+    status: "Shipped",
+    payment: "Paid",
+  },
+  {
+    id: "#SH-2045",
+    customer: "Jana Farah",
+    date: "Nov 24, 2026",
+    items: 1,
+    total: 62,
+    status: "Delivered",
+    payment: "Paid",
+  },
+  {
+    id: "#SH-2044",
+    customer: "Rita Mansour",
+    date: "Nov 23, 2026",
+    items: 2,
+    total: 87,
+    status: "Cancelled",
+    payment: "Refunded",
+  },
+];
+export const customers = [
+  {
+    name: "Maya Khoury",
+    email: "maya@example.com",
+    orders: 8,
+    spent: 426,
+    status: "Active",
+  },
+  {
+    name: "Lara Haddad",
+    email: "lara@example.com",
+    orders: 3,
+    spent: 144,
+    status: "Active",
+  },
+  {
+    name: "Nour Saleh",
+    email: "nour@example.com",
+    orders: 12,
+    spent: 790,
+    status: "Active",
+  },
+  {
+    name: "Jana Farah",
+    email: "jana@example.com",
+    orders: 1,
+    spent: 62,
+    status: "New",
+  },
+  {
+    name: "Rita Mansour",
+    email: "rita@example.com",
+    orders: 5,
+    spent: 301,
+    status: "Active",
+  },
+];

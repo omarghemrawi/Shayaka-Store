@@ -1,0 +1,5 @@
+.admin-root .sidebar-scrim{display:none}
+@media(max-width:800px){.admin-root .sidebar-scrim{display:block;position:fixed;inset:0;border:0;background:#17141166;z-index:15}
+.admin-root .sidebar{z-index:20}
+.admin-root .sidebar.open{transform:translateX(0);box-shadow:12px 0 40px #00000014}
+}

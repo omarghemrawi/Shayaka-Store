@@ -1,0 +1,2 @@
+.top-left{display:flex;align-items:center;gap:10px}
+@media(max-width:800px){.mobile-menu{display:grid}}

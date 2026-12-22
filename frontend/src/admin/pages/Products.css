@@ -1,0 +1,5 @@
+.admin-root .toolbar .btn{white-space:nowrap}
+.admin-root .status-select{border:1px solid var(--line);border-radius:6px;background:#fff;padding:6px 8px;font-size:9px;color:#625d56}
+@media(max-width:540px){.admin-root .toolbar{align-items:flex-start;flex-wrap:wrap}
+.admin-root .toolbar-left{max-width:100%}
+}

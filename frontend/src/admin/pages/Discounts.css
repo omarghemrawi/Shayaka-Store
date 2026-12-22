@@ -1,0 +1,17 @@
+.admin-root .discounts-page{padding:21px}
+.admin-root .discount-card{display:flex;align-items:center;gap:15px;padding:17px 0;border-top:1px solid var(--line);margin-top:16px}
+.admin-root .discount-badge{width:75px;height:53px;border-radius:8px;background:#f5ece5;color:#966b52;display:grid;place-items:center;font-weight:700;font-size:12px;flex-shrink:0}
+.admin-root .discount-badge.muted{background:#f2f1ef;color:#98928a}
+.admin-root .discount-info{flex:1;min-width:0}
+.admin-root .discount-info b{font-size:11px}
+.admin-root .discount-info p{font-size:10px;color:#7e786f;margin:5px 0}
+.admin-root .discount-info small{font-size:9px;color:#aaa}
+.admin-root .switch input{display:none}
+.admin-root .switch span{display:block;width:32px;height:18px;border-radius:20px;background:#ddd;position:relative;cursor:pointer}
+.admin-root .switch span:after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:white;top:2px;left:2px;transition:.2s}
+.admin-root .switch input:checked+span{background:#7c9d86}
+.admin-root .switch input:checked+span:after{left:16px}
+@media(max-width:540px){.admin-root .discount-card{gap:9px;flex-wrap:wrap}
+.admin-root .discount-badge{width:62px;height:46px;font-size:10px}
+.admin-root .discount-info{min-width:150px}
+}

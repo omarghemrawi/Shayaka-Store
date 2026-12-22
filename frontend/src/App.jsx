@@ -1,7 +1,8 @@
 import "./App.css";
+
+// Customer Pages
 import HomePage from "./page/HomePage.jsx";
 import ProductDetails from "./page/ProductDetails.jsx";
-import Navbar from "./components/Navbar.jsx";
 import CollectionPage from "./page/CollectionPage.jsx";
 import CartPage from "./page/CartPage.jsx";
 import WishlistPage from "./page/WishlistPage.jsx";
@@ -9,9 +10,16 @@ import ProfilePage from "./page/ProfilePage.jsx";
 import { Routes, Route } from "react-router-dom";
 import Sign from "./page/Sign.jsx";
 import Checkout from "./page/Checkout.jsx";
-import Footer from "./components/Footer.jsx";
 import Payment from "./page/Payment.jsx";
-function App() {
+
+// customer components
+import Navbar from "./components/Navbar.jsx";
+import Footer from "./components/Footer.jsx";
+
+// Admin
+import AdminLayout from "./admin/layout/AdminLayout.jsx";
+
+function StoreLayout() {
   const total = 100; // Example total amount, replace with actual calculation based on cart items
   return (
     <>
@@ -38,6 +46,17 @@ function App() {
 
       <Footer />
     </>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      {/* Store Routes */}
+      <Route path="/*" element={<StoreLayout />} />
+      {/* Admin Routes */}
+      <Route path="/admin/*" element={<AdminLayout />} />
+    </Routes>
   );
 }
 
