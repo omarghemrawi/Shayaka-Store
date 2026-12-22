@@ -1,62 +1,159 @@
-.why-choose-us{
-    background-color: #f4a7a7;
-    width: 80%;
-    text-align: center;
-    margin: 0 auto 100px auto;
-    border-radius: 12px;
-    padding: 50px 20px;
+/* =========================
+   WHY CHOOSE US
+========================= */
+
+.why-choose-us {
+  width: min(100% - 40px, 1200px);
+  margin: 60px auto 100px;
+  padding: clamp(35px, 5vw, 60px) 25px;
+
+  background: #f4e8e5;
+  border: 1px solid #eadfdb;
+  border-radius: 22px;
+
+  text-align: center;
 }
-.why-choose-us h1{
-    color: #2c2c2c;
-    margin: 20px 0;
-    width: fit-content;
-    display: inline-block;
-    font-family: 'Poppins', sans-serif;
-    font-size: 42px;
+
+/* =========================
+   SECTION TITLE
+========================= */
+
+.why-choose-us h1 {
+  margin: 0 0 14px;
+  color: #493735;
+  font-family: inherit;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.25;
 }
-.why-choose-us .Desc-choose{
-    color: #2c2c2c;
-    width: 50%;
-    margin: 20px auto;
-    display: block;
-    font-family: 'Poppins', sans-serif;
-    font-size: 18px;
+
+.why-choose-us .Desc-choose {
+  max-width: 550px;
+  margin: 0 auto;
+
+  color: #78716c;
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  line-height: 1.7;
 }
-.why-choose-us .features{
-    display: flex;
-    justify-content: space-around;
-    gap: 5px;
-    padding: 50px 0;
-    margin: 20px 0;
+
+/* =========================
+   FEATURES GRID
+========================= */
+
+.why-choose-us .features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 45px;
 }
-.why-choose-us .features div{
-    width: 18%;
-    border-radius: 8px;
-    background-color: white;
-    padding: 20px;
-    text-align: center;
+
+/* =========================
+   FEATURE CARD
+========================= */
+
+.why-choose-us .features > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  min-width: 0;
+  padding: 30px 18px;
+
+  background: #fff;
+  border: 1px solid #eadfdb;
+  border-radius: 16px;
+
+  text-align: center;
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.why-choose-us .features .icon{
-    background-color: #f48686;
-    margin: 0  auto 12px auto;
-    color: white;
-    font-size: 32px;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-} 
-.why-choose-us .features h3{
-    margin: 0 auto 20px auto;
-    color: rgb(225, 149, 149);
-    text-align: center;
+
+.why-choose-us .features > div:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(65, 42, 37, 0.1);
 }
-.why-choose-us .features p{
-    color: #2c2c2c;
-    font-family: 'Poppins', sans-serif;
-    font-size: 14px;
-    word-spacing: 1px;
-    letter-spacing: 0.8px;
+
+/* =========================
+   ICON
+========================= */
+
+.why-choose-us .features .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 20px;
+
+  background: #f4e8e5;
+  color: #a96767;
+
+  font-size: 27px;
+  border-radius: 50%;
+}
+
+/* =========================
+   FEATURE TITLE
+========================= */
+
+.why-choose-us .features h3 {
+  margin: 0 0 12px;
+  color: #493735;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* =========================
+   FEATURE DESCRIPTION
+========================= */
+
+.why-choose-us .features p {
+  margin: 0;
+  color: #78716c;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+  .why-choose-us .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .why-choose-us {
+    width: calc(100% - 24px);
+    margin: 40px auto 60px;
+    padding: 35px 16px;
+    border-radius: 16px;
+  }
+
+  .why-choose-us .features {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 30px;
+  }
+
+  .why-choose-us .features > div {
+    padding: 25px 15px;
+  }
+
+  .why-choose-us .features .icon {
+    width: 58px;
+    height: 58px;
+    font-size: 24px;
+  }
 }

@@ -56,6 +56,11 @@ const productSchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
+    status: {
+      type: String,
+      enum: ["active", "low stock", "out of stock"],
+      default: "active",
+    },
   },
   {
     timestamps: true,
@@ -65,3 +70,10 @@ const productSchema = new mongoose.Schema(
 const Product = mongoose.model("Product", productSchema);
 
 export default Product;
+
+//  "name":"H&M clothes",
+//   "description":"best seller",
+//   "price":99,
+//   "category":"outerwear",
+//   "stock": 40,
+//   "images":"sadnalnwoidiadad"

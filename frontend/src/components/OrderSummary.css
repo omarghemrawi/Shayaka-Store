@@ -1,39 +1,87 @@
-.order-summary{
-    background-color: #ffecec;
-    align-self: center;
-    padding: 20px 14px;
-    border-radius: 4px;
+.order-summary {
+  align-self: center;
+  padding: 24px 20px;
+
+  background: #fff;
+  border: 1px solid #eadfdb;
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
 }
-.order-summary h2{
-    font-family: Arial, sans-serif;
-    margin-bottom: 20px;
+
+.order-summary h2 {
+  margin: 0 0 20px;
+  color: #493735;
+  font-size: 20px;
 }
-.order-summary .summary-row{
-    display: flex;
-    justify-content: space-between;
-    margin: 20px 0;
-    color: #7e7e7e;
+
+/* Summary rows */
+.order-summary .summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  margin: 20px 0;
+  color: #78716c;
+  font-size: 14px;
 }
-.order-summary .summary-row.total-price{
-    font-weight: bold;
-    font-size: 18px;
-    color: #333;
-    border-top: 2px solid #ccc;
-    padding-top: 10px;
+
+.order-summary .summary-row.total-price {
+  padding-top: 16px;
+  border-top: 1px solid #eadfdb;
+
+  color: #493735;
+  font-size: 18px;
+  font-weight: 700;
 }
-.summary-item button{
-     width: 100%;
-    border: none;
-    padding: 10px;
-    cursor: pointer;
-    border-radius: 4px;
-    font-weight: bold;
-    font-size: 16px;
+
+/* Buttons */
+.summary-item button {
+  width: 100%;
+  padding: 13px 16px;
+
+  border: none;
+  border-radius: 999px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease,
+    transform 0.2s ease;
 }
-.checkout-btn{
-    background-color: #ffffff;
-    margin-bottom: 2px;
+
+.checkout-btn {
+  margin-bottom: 10px;
+  background: #874f50;
+  color: #fff;
 }
-.continue-shopping-btn{
-    background-color: transparent;
+
+.checkout-btn:hover {
+  background: #6f3f40;
+}
+
+.continue-shopping-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  background: #f4e8e5;
+  color: #493735;
+}
+
+.continue-shopping-btn:hover {
+  background: #ead8d4;
+}
+
+.summary-item button:active {
+  transform: scale(0.98);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .order-summary {
+    padding: 20px 16px;
+  }
 }

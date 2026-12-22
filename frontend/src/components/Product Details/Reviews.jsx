@@ -42,7 +42,7 @@ const Reviews = () => {
       return;
     }
     const newReview = {
-      id: allReviews.length + 1,
+      id: Date.now(),
       name: "You",
       date: new Date().toISOString().split("T")[0],
       rating: reviewRating,

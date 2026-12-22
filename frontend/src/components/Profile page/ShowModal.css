@@ -1,113 +1,344 @@
-.modal-overlay{
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(1px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-}
-.modal-content{
-    background-color: #fff8f8;
-    width: 100%;
-    max-width: 1200px;
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 28px;
-    border-radius: 16px;
-}
-.modal-header{
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 14px;
-}
-.modal-header button{
-    background-color: transparent;
-    width: 24px;
-    height: 32px;
-    font-size: 30px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: none;
-}
-.form-group{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    gap: 20px;
+/* =========================
+   Modal Overlay
+========================= */
 
-}
-.form-group .address-details , .form-group .info-details{
-    width: 100%;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(41, 37, 36, 0.5);
+  backdrop-filter: blur(3px);
 }
 
-.form-group  .row{
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+/* =========================
+   Modal Content
+========================= */
+
+.modal-content {
+  width: 100%;
+  max-width: 950px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #eadfdb;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(41, 37, 36, 0.15);
 }
-.form-group  .row label{
-    font-size: 18px;
-    font-weight: 500;
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eadfdb;
 }
-.form-group  .row input{
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+
+.modal-header h3 {
+  margin: 0;
+  color: #493735;
+  font-size: 22px;
+  font-weight: 600;
 }
-.form-group .row.default-address{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 20px;
-}
-.switch-button{
-    width: 60px;
-    height: 30px;
-    background-color: #eee;
-    border-radius: 20px;
-    position: relative;
-}
-.switch-button.active{
-background-color: rgb(245, 132, 132);
-}
-.switch-circle {
-  width: 22px;
-  height: 22px;
-  background-color: white;
+
+.modal-header .close-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  background: #f4e8e5;
+  color: #874f50;
+  border: none;
   border-radius: 50%;
-  position: absolute;
-  left: 3px;
-  top: 50%;
-  transform: translateY(-50%);
-  transition: 0.3s ease;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
-}
-.switch-button.active .switch-circle {
-  left: calc(100% - 25px);
-}
-.address-form button{
-    padding: 10px;
-    background-color: rgb(245, 132, 132);
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 18px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-@media (max-width: 700px)  {
-    .form-group{
-        flex-direction: column;
-    }
-    .modal-content{
-        width: 90%;
-    }
+.modal-header .close-btn:hover {
+  background: #ead5d1;
+}
+
+/* =========================
+   Form Layout
+========================= */
+
+.address-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.form-group .address-details,
+.form-group .info-details {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =========================
+   Form Rows
+========================= */
+
+.form-group .row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group .row label {
+  color: #493735;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group .row input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  background: #fff;
+  color: #493735;
+  border: 1px solid #eadfdb;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group .row input:focus {
+  border-color: #a96767;
+  box-shadow: 0 0 0 3px rgba(169, 103, 103, 0.12);
+}
+
+.form-group .row input::placeholder {
+  color: #a8a09c;
+}
+
+/* =========================
+   Custom City Dropdown
+========================= */
+
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.custom-select-trigger {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  color: #493735;
+  border: 1px solid #eadfdb;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.custom-select-trigger:hover,
+.custom-select-trigger.open {
+  border-color: #a96767;
+}
+
+.custom-select-arrow {
+  color: #78716c;
+  font-size: 12px;
+}
+
+.custom-select-options {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  width: 100%;
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 1001;
+  background: #fff;
+  border: 1px solid #eadfdb;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(41, 37, 36, 0.12);
+}
+
+.custom-select-option {
+  width: 100%;
+  padding: 11px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  color: #493735;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.custom-select-option:hover {
+  background: #faf3f1;
+}
+
+.custom-select-option.selected {
+  background: #f4e8e5;
+  color: #874f50;
+  font-weight: 600;
+}
+
+.custom-select-option .arabic-label {
+  color: #78716c;
+  font-size: 13px;
+}
+
+/* =========================
+   Default Address Switch
+========================= */
+
+.form-group .row.default-address {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  padding: 16px;
+  background: #faf7f6;
+  border: 1px solid #eadfdb;
+  border-radius: 10px;
+}
+
+.defaultAddresslabels p {
+  margin: 0;
+}
+
+.defaultAddresslabels p:first-child {
+  margin-bottom: 5px;
+  color: #493735;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.defaultAddresslabels p:last-child {
+  color: #78716c;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.switch-button {
+  width: 48px;
+  height: 26px;
+  position: relative;
+  flex-shrink: 0;
+  background: #d6d3d1;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.switch-button.active {
+  background: #a96767;
+}
+
+.switch-circle {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  transition: left 0.2s ease;
+}
+
+.switch-button.active .switch-circle {
+  left: 25px;
+}
+
+/* =========================
+   Submit Button
+========================= */
+
+.address-form > button[type="submit"] {
+  width: 100%;
+  padding: 13px 20px;
+  background: #a96767;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.address-form > button[type="submit"]:hover {
+  background: #874f50;
+}
+
+.address-form > button[type="submit"]:active {
+  transform: scale(0.99);
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 700px) {
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal-content {
+    width: 100%;
+    max-height: 94vh;
+    padding: 22px 18px;
+  }
+
+  .form-group {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .form-group .address-details,
+  .form-group .info-details {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .modal-content {
+    padding: 20px 14px;
+  }
+
+  .modal-header h3 {
+    font-size: 19px;
+  }
+
+  .form-group .row.default-address {
+    padding: 12px;
+  }
 }

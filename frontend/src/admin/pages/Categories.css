@@ -1,0 +1,13 @@
+.admin-root .category-panel{max-width:760px}
+.admin-root .add-category{display:flex;gap:9px;margin:22px 0 12px}
+.admin-root .add-category input{flex:1;min-width:0;border:1px solid var(--line);border-radius:7px;padding:11px 12px;outline:0;font-size:10px}
+.admin-root .add-category input:focus{border-color:#c5a18c}
+.admin-root .category-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #f1efeb}
+.admin-root .category-symbol{width:34px;height:34px;border-radius:9px;background:#f6eee8;color:var(--accent-dark);display:grid;place-items:center;font:700 15px 'Playfair Display'}
+.admin-root .category-row>div:nth-child(2){flex:1}
+.admin-root .category-row b,.admin-root .category-row small{display:block}
+.admin-root .category-row b{font-size:10px}
+.admin-root .category-row small{font-size:9px;color:#aaa;margin-top:3px}
+@media(max-width:540px){.admin-root .add-category{flex-direction:column}
+.admin-root .add-category .btn{width:100%}
+}

@@ -21,7 +21,7 @@ const Category = () => {
           <div
             className="cat"
             style={{ backgroundImage: `url(${category.image})` }}
-            key={index}
+            key={category.name + index}
           >
             <div className="space"></div>
             <div className="details">

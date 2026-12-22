@@ -1,58 +1,66 @@
+/* Orders Tab */
 .orders-tab {
   padding: 8px;
 }
 
+/* Header */
 .orders-header {
   margin-bottom: 28px;
 }
 
 .orders-header h2 {
+  margin: 0 0 8px;
+  color: #493735;
   font-size: 22px;
   font-weight: 600;
-  color: #111;
-  margin-bottom: 6px;
 }
 
 .orders-header p {
-  color: #ffffff;
+  margin: 0;
+  color: #78716c;
   font-size: 14px;
 }
 
 .order-count {
-  color: rgb(245, 132, 132);
+  color: #a96767;
   font-weight: 700;
 }
 
-/* ============================================
-   ORDER ITEMS
-   ============================================ */
+/* Orders List */
 .orders-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
+/* Order Item */
 .order-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 24px;
-  background: white;
-  border: 1px solid #eee;
-  border-radius: 12px;
-  transition: 0.2s ease;
+  gap: 20px;
+
+  padding: 22px 24px;
+
+  background: #fff;
+  border: 1px solid #eadfdb;
+  border-radius: 14px;
+
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .order-item:hover {
-  border-color: rgb(245, 132, 132);
-  box-shadow: 0 4px 16px rgba(245, 132, 132, 0.08);
+  border-color: #c99b98;
+  box-shadow: 0 4px 16px rgba(75, 48, 43, 0.08);
 }
 
+/* Order Information */
 .order-main {
   display: flex;
   align-items: center;
   gap: 40px;
   flex: 1;
+  min-width: 0;
 }
 
 .order-id,
@@ -60,99 +68,113 @@
 .order-status {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .label {
-  font-size: 12px;
-  color: #aaa;
+  color: #a8a09c;
+  font-size: 11px;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .value {
+  color: #493735;
   font-size: 15px;
   font-weight: 600;
-  color: #111;
 }
 
-/* ============================================
-   STATUS BADGES
-   ============================================ */
+/* Status Badges */
 .status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
   padding: 6px 14px;
+
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .status-badge.delivered {
-  background: #dcfce7;
-  color: #166534;
+  background: #edf7ef;
+  color: #34734a;
 }
 
 .status-badge.pending {
-  background: #fef3c7;
-  color: #92400e;
+  background: #fff5df;
+  color: #92651d;
 }
 
 .status-badge.shipped {
-  background: #dbeafe;
-  color: #1e40af;
+  background: #eaf1fa;
+  color: #35649a;
 }
 
 .status-badge.cancelled {
-  background: #fee2e2;
-  color: #991b1b;
+  background: #fcebea;
+  color: #b54747;
 }
 
-/* ============================================
-   BUTTON
-   ============================================ */
-.delete-btn {
-  padding: 10px 20px;
-  border: 1px solid #ddd;
+/* Delete Button */
+.orders-tab .delete-btn {
+  flex-shrink: 0;
+  padding: 9px 20px;
+
+  background: #fff;
+  border: 1px solid #eadfdb;
   border-radius: 8px;
-  background: white;
-  color: #555;
+
+  color: #a96767;
   font-size: 13px;
+  font-weight: 600;
+
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: all 0.2s ease;
 }
 
-
-.delete-btn:hover {
-  border-color: rgb(245, 132, 132);
-  color: rgb(245, 132, 132);
+.orders-tab .delete-btn:hover:not(:disabled) {
+  background: #a96767;
+  border-color: #a96767;
+  color: #fff;
 }
 
-.delete-btn:disabled {
-  border-color: #e5e5e5;
-  background: #f8f8f8;
-  color: #bbb;
+.orders-tab .delete-btn:disabled {
+  background: #f8f6f5;
+  border-color: #eee8e5;
+  color: #b8afab;
   cursor: not-allowed;
 }
-.delete-btn:disabled:hover {
-  border-color: #e5e5e5;
-  color: #bbb;
-}
-/* ============================================
-   EMPTY STATE
-   ============================================ */
+
+/* Empty State */
 .empty-orders {
-  text-align: center;
   padding: 60px 20px;
-  color: #888;
+
+  background: #faf7f6;
+  border: 1px dashed #eadfdb;
+  border-radius: 14px;
+
+  color: #78716c;
+  text-align: center;
 }
 
-/* ============================================
-   RESPONSIVE
-   ============================================ */
+/* Responsive */
+@media (max-width: 900px) {
+  .order-main {
+    gap: 24px;
+  }
+}
+
 @media (max-width: 600px) {
   .order-item {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 20px;
+    padding: 20px;
   }
 
   .order-main {
@@ -162,7 +184,13 @@
     width: 100%;
   }
 
-  .view-details-btn {
+  .order-id,
+  .order-products,
+  .order-status {
+    width: 100%;
+  }
+
+  .orders-tab .delete-btn {
     width: 100%;
   }
 }

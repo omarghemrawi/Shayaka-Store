@@ -21,29 +21,29 @@ const NewsLetter = () => {
       </section>
 
       {/* // <!-- FOOTER --> */}
-      <footer class="footer">
-        <div class="footer-container">
-          <div class="footer-column">
+      <footer className="footer">
+        <div className="footer-container">
+          <div className="footer-column">
             <h3>About</h3>
             <p>Our Story</p>
             <p>Careers</p>
           </div>
 
-          <div class="footer-column">
+          <div className="footer-column">
             <h3>Customer Service</h3>
             <p>Contact Us</p>
             <p>FAQs</p>
             <p>Order Tracking</p>
           </div>
 
-          <div class="footer-column">
+          <div className="footer-column">
             <h3>Shop</h3>
             <p>Women</p>
           </div>
 
-          <div class="footer-column social">
+          <div className="footer-column social">
             <h3>Follow Us</h3>
-            <div class="icons">
+            <div className="icons">
               <span>
                 <FaFacebookF />
               </span>
@@ -59,8 +59,6 @@ const NewsLetter = () => {
             </div>
           </div>
         </div>
-
-        <p class="copyright">© 2026 YourStore. All rights reserved.</p>
       </footer>
     </>
   );

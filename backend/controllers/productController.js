@@ -47,6 +47,7 @@ export const getProduct = async (req, res) => {
 // ADD PRODUCT
 export const addProduct = async (req, res) => {
   try {
+    console.log("Request body:", req.body); // Log the request body for debugging
     const product = await Product.create(req.body);
 
     res.status(201).json({

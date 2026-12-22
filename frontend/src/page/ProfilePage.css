@@ -1,136 +1,190 @@
-.profile-page{
-    width: 100%;
-    min-height: 100vh;
-    padding: 50px 8%;
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 30px;
+/* ==============================
+   Profile Page Layout
+================================= */
+
+.profile-page {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 24px;
+
+  width: 100%;
+  max-width: 1320px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 54px) 24px;
 }
 
-/* SIDEBAR */
+/* ==============================
+   Profile Sidebar
+================================= */
 
-.profile-sidebar{
-    background: white;
-    border-radius: 20px;
-    padding: 30px 20px;
-    height: fit-content;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+.profile-sidebar {
+  height: fit-content;
+  padding: 30px 20px;
+
+  background: #fff;
+  border: 1px solid #eadfdb;
+  border-radius: 18px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
-.profile-user{
-    text-align: center;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 25px;
+/* User Information */
+
+.profile-user {
+  padding-bottom: 25px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
 }
 
-.profile-image{
-    width: 100px;
-    height: 100px;
-    margin: auto;
-    margin-bottom: 15px;
+.profile-image {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 15px;
 }
 
-.profile-image img{
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
-.profile-user h2{
-    font-size: 22px;
-    margin-bottom: 5px;
+.profile-user h2 {
+  margin-bottom: 5px;
+  font-size: 1.25rem;
 }
 
-.profile-user p{
-    color: gray;
-    font-size: 14px;
+.profile-user p {
+  color: #78716c;
+  font-size: 14px;
 }
 
-.profile-menu{
-    display: flex;
+/* Profile Navigation */
+
+.profile-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.profile-menu button {
+  width: 100%;
+  padding: 14px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: #faf6f4;
+  color: #444;
+
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.profile-menu button:hover {
+  background: #f4e8e5;
+}
+
+.profile-menu button.active {
+  background: #874f50;
+  color: #fff;
+}
+
+/* Logout Button */
+
+.logout-btn {
+  width: 100%;
+  margin-top: 30px;
+  padding: 14px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #a65f5f;
+  color: #fff;
+
+  font-size: 15px;
+  cursor: pointer;
+
+  transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #874f50;
+}
+
+/* ==============================
+   Orders
+================================= */
+
+.order-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 15px;
+  padding: 18px;
+
+  border: 1px solid #eadfdb;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.order-card h4 {
+  margin-bottom: 5px;
+}
+
+.order-card p {
+  color: #78716c;
+  font-size: 14px;
+}
+
+/* Order Status */
+
+.status {
+  padding: 8px 16px;
+  border-radius: 30px;
+
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.delivered {
+  background: #d4f8d4;
+  color: green;
+}
+
+.pending {
+  background: #fff3cd;
+  color: #b78103;
+}
+
+/* ==============================
+   Responsive Design
+================================= */
+
+@media (max-width: 900px) {
+  .profile-page {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-page {
+    padding: 24px 14px;
+  }
+
+  .profile-sidebar {
+    padding: 24px 18px;
+  }
+
+  .order-card {
+    align-items: flex-start;
     flex-direction: column;
     gap: 12px;
-    margin-top: 30px;
-}
-
-.profile-menu button{
-    width: 100%;
-    padding: 14px;
-    border: none;
-    background: #f5f5f5;
-    border-radius: 12px;
-    font-size: 15px;
-    cursor: pointer;
-    transition: 0.3s;
-    text-align: left;
-}
-
-.profile-menu button:hover{
-    background: #ececec;
-}
-
-.profile-menu .active{
-    background: #111;
-    color: white;
-}
-
-.logout-btn{
-    width: 100%;
-    margin-top: 30px;
-    padding: 14px;
-    border: none;
-    border-radius: 12px;
-    background: #ff4d4d;
-    color: white;
-    cursor: pointer;
-    font-size: 15px;
-}
-
-/* ORDERS */
-
-.order-card{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #f8f8f8;
-    padding: 18px;
-    border-radius: 14px;
-    margin-bottom: 15px;
-}
-
-.order-card h4{
-    margin-bottom: 5px;
-}
-
-.order-card p{
-    color: gray;
-    font-size: 14px;
-}
-
-.status{
-    padding: 8px 16px;
-    border-radius: 30px;
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.delivered{
-    background: #d4f8d4;
-    color: green;
-}
-
-.pending{
-    background: #fff3cd;
-    color: #b78103;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 900px){
-
-    .profile-page{
-        grid-template-columns: 1fr;
-    }
-
+  }
 }
